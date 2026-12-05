@@ -1,4 +1,4 @@
-// layout-kit v0.1.0 · https://github.com/janhoff2000/layout-kit
+// layout-kit v0.1.1 · https://github.com/janhoff2000/layout-kit
 // oxlint JS plugin. Enable it in .oxlintrc.json (see the layout-kit README):
 //   "jsPlugins": ["./lint/layout-kit-plugin.mjs"]
 // Rules:

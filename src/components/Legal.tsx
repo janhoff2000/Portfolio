@@ -4,17 +4,7 @@ import { Text } from '@/components/ui/text'
 import { PageWidth } from './PageShell'
 import { CONTACT } from '../data/contact'
 import { useLang } from '../i18n'
-
-export type LegalPage = 'impressum' | 'privacy'
-
-export const LEGAL_PATHS: Record<LegalPage, string> = { impressum: '/impressum', privacy: '/datenschutz' }
-
-export function legalPageFor(pathname: string): LegalPage | null {
-  const path = pathname.replace(/\/+$/, '').toLowerCase()
-  if (path === LEGAL_PATHS.impressum) return 'impressum'
-  if (path === LEGAL_PATHS.privacy) return 'privacy'
-  return null
-}
+import type { LegalPage } from '../lib/legal'
 
 // Shows a field, or a marked gap so a missing detail can't go live unnoticed.
 function Field({ value, missing }: { value: string; missing: string }) {

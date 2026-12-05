@@ -13,7 +13,7 @@ import {
   type spaces,
 } from '@/lib/layout-classes'
 
-// layout-kit v0.1.0 · https://github.com/janhoff2000/layout-kit
+// layout-kit v0.1.1 · https://github.com/janhoff2000/layout-kit
 // SwiftUI-style layout primitives. Feature code builds layout only from these;
 // raw layout classes and box elements are lint errors outside components/ui.
 
@@ -257,7 +257,7 @@ export type ZStackProps = BoxProps & {
  * Layers its children on top of each other, later children in front. Sizes itself to the
  * largest child, like SwiftUI's ZStack. Use `ZStack.Layer` to place one layer differently.
  */
-function ZStackRoot({ align = 'center', ...rest }: ZStackProps) {
+export function ZStack({ align = 'center', ...rest }: ZStackProps) {
   return <Box layout={['grid *:[grid-area:1/1]', zAlignClasses[align]]} {...rest} />
 }
 
@@ -271,7 +271,8 @@ function ZStackLayer({ align = 'center', ...rest }: ZStackLayerProps) {
   return <Box layout={[layerAlignClasses[align]]} {...rest} />
 }
 
-export const ZStack = Object.assign(ZStackRoot, { Layer: ZStackLayer })
+// A plain function with Layer attached, so React Fast Refresh sees the file as components only.
+ZStack.Layer = ZStackLayer
 
 // ---------------------------------------------------------------------------
 // Spacer

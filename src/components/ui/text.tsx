@@ -1,7 +1,7 @@
 import type { AllHTMLAttributes, ElementType, ReactNode, Ref } from 'react'
 import { cn } from '@/lib/utils'
 
-// layout-kit v0.1.0 · https://github.com/janhoff2000/layout-kit
+// layout-kit v0.1.1 · https://github.com/janhoff2000/layout-kit
 // All text goes through Text. Variant names follow Apple's text styles; the sizes
 // live in the type-* utilities of the layout-kit tokens (your main CSS file).
 

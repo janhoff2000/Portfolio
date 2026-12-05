@@ -10,7 +10,8 @@ import { PageWidth, StickyHeader } from './components/PageShell'
 import { Phone } from './components/Phone'
 import { ReviewRadarPanel } from './components/ReviewRadarPanel'
 import { Timeline } from './components/Timeline'
-import { Legal, LEGAL_PATHS, legalPageFor, type LegalPage } from './components/Legal'
+import { Legal } from './components/Legal'
+import { LEGAL_PATHS, legalPageFor, type LegalPage } from './lib/legal'
 import { CONTACT } from './data/contact'
 
 const EMAIL = CONTACT.email

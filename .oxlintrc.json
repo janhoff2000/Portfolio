@@ -23,7 +23,8 @@
       "files": ["src/components/ui/**", "src/components/PageShell.tsx"],
       "rules": {
         "layout-kit/no-raw-elements": "off",
-        "layout-kit/no-layout-classes": "off"
+        "layout-kit/no-layout-classes": "off",
+        "react/only-export-components": "off"
       }
     }
   ],
