@@ -1,6 +1,8 @@
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n'
+import { Button } from '@/components/ui/button'
+import { HStack, VStack } from '@/components/ui/layout'
 import { TryHint } from './TryHint'
 import { onceInView } from '../lib/onceInView'
 
@@ -47,8 +49,9 @@ export function ReviewRadarPanel() {
   const hot = (s: Scope) => `panel-hot${pressing === s ? ' pressing' : ''}`
 
   return (
-    <div className="panel-wrap">
+    <VStack gap="md" className="panel-wrap">
       <TryHint>{t.rrHint}</TryHint>
+      {/* oxlint-disable-next-line layout-kit/no-raw-elements -- a screenshot with tap targets placed over its tabs in percent, and the demo pointer */}
       <div className="panel" ref={panel}>
         <img src={`/images/reviewradar/rr-${scope}-${look}.webp`} width={800} height={1228} alt={t.rrAlt} />
         <button type="button" className={hot('mine')} style={{ left: '3%' }} aria-label={t.rrMine} aria-pressed={scope === 'mine'} onClick={() => setScope('mine')} />
@@ -62,10 +65,10 @@ export function ReviewRadarPanel() {
           <path d="M5 3l14 9.2-6.3 1.3 3.9 6.6-2.5 1.4-3.9-6.6L5.5 19z" />
         </svg>
       </div>
-      <div className="seg" role="group" aria-label={t.appearance}>
-        <button type="button" aria-pressed={look === 'light'} onClick={() => setLook('light')}>{t.light}</button>
-        <button type="button" aria-pressed={look === 'dark'} onClick={() => setLook('dark')}>{t.dark}</button>
-      </div>
-    </div>
+      <HStack gap="xs" justify="center" role="group" aria-label={t.appearance}>
+        <Button variant={look === 'light' ? 'default' : 'secondary'} aria-pressed={look === 'light'} onClick={() => setLook('light')}>{t.light}</Button>
+        <Button variant={look === 'dark' ? 'default' : 'secondary'} aria-pressed={look === 'dark'} onClick={() => setLook('dark')}>{t.dark}</Button>
+      </HStack>
+    </VStack>
   )
 }
