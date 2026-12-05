@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "layout-kit": {
+      "commit": "f65bb5787f9b16f5248b22d0131cc6f20a2addeb",
+      "computedHash": "449de5306740f4ce8a2cbd72ef78cd089b3771250cfcf67ccc03bf56947081bc",
+      "skillPath": "skills/layout-kit/SKILL.md",
+      "source": "janhoff2000/layout-kit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

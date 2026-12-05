@@ -5,6 +5,7 @@
     "typescript",
     "oxc"
   ],
+  "jsPlugins": ["./lint/layout-kit-plugin.mjs"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
@@ -12,10 +13,22 @@
       {
         "allowConstantExport": true
       }
-    ]
+    ],
+    "layout-kit/no-raw-elements": "error",
+    "layout-kit/no-layout-classes": "error",
+    "layout-kit/require-disable-reason": "error"
   },
+  "overrides": [
+    {
+      "files": ["src/components/ui/**", "src/components/PageShell.tsx"],
+      "rules": {
+        "layout-kit/no-raw-elements": "off",
+        "layout-kit/no-layout-classes": "off"
+      }
+    }
+  ],
+  "options": { "reportUnusedDisableDirectives": "error" },
   "ignorePatterns": [
-    "explore/**",
     "dist/**"
   ]
 }

@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import { timeline, type Entry, type Kind } from '../data/timeline'
 import { useLang, type Lang } from '../i18n'
+import { Grid, HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/text'
+import { Chips } from './Chips'
 
 const ui = {
   en: { all: 'All', work: 'Work', project: 'Projects', edu: 'Education', today: 'today', ongoing: 'ongoing', beta: 'Beta', now: 'Current', more: 'Show details', less: 'Hide details', filter: 'Filter', kinds: { work: 'Work', project: 'Project', edu: 'Education' } },
@@ -52,16 +55,17 @@ export function Timeline() {
   })
 
   return (
-    <div className="tl-wrap">
-      <div className="tl-chips" role="group" aria-label={u.filter}>
+    <VStack gap="lg" fill>
+      <HStack wrap gap="xs" role="group" aria-label={u.filter}>
         {(['all', 'work', 'edu'] as Filter[]).map((f) => (
           <button key={f} type="button" className="tl-chip" aria-pressed={filter === f} onClick={() => choose(f)} style={{ viewTransitionName: `tl-chip-${f}` }}>
+            {/* oxlint-disable-next-line layout-kit/no-raw-elements -- the pill drawn behind the active label; it morphs between chips with a view transition */}
             {filter === f && <span className="tl-chip-pill" aria-hidden="true" />}
-            <span className="tl-chip-label">{u[f]}</span>
+            <Text as="span" variant="subheadline" weight="semibold" className="tl-chip-label">{u[f]}</Text>
           </button>
         ))}
-      </div>
-      <ol className="tl">
+      </HStack>
+      <VStack as="ol">
         {timeline.map((e, i) => ({ e, i })).filter(({ e }) => filter === 'all' || e.kind === filter).map(({ e, i }, k, shown) => {
           const c = e[lang]
           const y = yearOf(e)
@@ -70,32 +74,43 @@ export function Timeline() {
           const isOpen = open.has(i)
           const detailId = `tl-detail-${i}`
           return (
-            <li key={i} className={`tl-item k-${e.kind}`} style={{ viewTransitionName: `tl-item-${i}` }}>
-              <div className="tl-year" aria-hidden={!showYear}>{showYear ? y : ''}</div>
-              <div className="tl-node" aria-hidden="true" />
-              <article className="tl-body">
-                <p className="tl-meta">
-                  <span className="tl-kind">{u.kinds[e.kind]}</span>
-                  <span>{range(e, lang)}</span>
-                  {e.current && <span className="tl-badge">{u.now}</span>}
-                  {e.beta && <span className="tl-badge beta">{u.beta}</span>}
-                </p>
-                <h3 className="tl-title">
+            <HStack as="li" key={i} gap="md" align="start" className={`tl-item k-${e.kind}`} style={{ viewTransitionName: `tl-item-${i}` }}>
+              <VStack hideBelow="sm" paddingY="sm" className="w-14 shrink-0" aria-hidden={!showYear}>
+                <Text variant="subheadline" weight="bold" align="end" className="tabular-nums">{showYear ? y : ''}</Text>
+              </VStack>
+              <VStack align="center" className="w-6 shrink-0">
+                {/* oxlint-disable-next-line layout-kit/no-raw-elements -- the dot on the timeline rail, drawn by .tl-node */}
+                <div className="tl-node" aria-hidden="true" />
+              </VStack>
+              <VStack as="article" gap="xs" align="start" paddingY="sm" fill>
+                <HStack wrap gap="sm">
+                  <Text as="span" variant="footnote" weight="semibold" className="tl-kind">{u.kinds[e.kind]}</Text>
+                  <Text as="span" variant="footnote" tone="secondary">{range(e, lang)}</Text>
+                  {e.current && <HStack paddingX="sm" className="tl-badge rounded-full"><Text as="span" variant="footnote" weight="semibold">{u.now}</Text></HStack>}
+                  {e.beta && <HStack paddingX="sm" className="tl-badge beta rounded-full"><Text as="span" variant="footnote" weight="semibold">{u.beta}</Text></HStack>}
+                </HStack>
+                <Text variant={e.kind === 'edu' ? 'headline' : 'title3'} as="h3" className="tl-title">
                   {e.link ? <a href={e.link} {...(e.external ? { target: '_blank', rel: 'noopener' } : {})}>{c.title}</a> : c.title}
-                </h3>
-                <p className="tl-org">{c.org}</p>
+                </Text>
+                <Text variant="subheadline" tone="secondary">{c.org}</Text>
                 {many && (
-                  <div className="tl-detail" id={detailId} data-open={isOpen} inert={!isOpen} aria-hidden={!isOpen}>
-                    <ul className="tl-points">{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                  </div>
+                  <Grid columns={1} className="tl-detail" id={detailId} data-open={isOpen} inert={!isOpen} aria-hidden={!isOpen}>
+                    <VStack as="ul" gap="xs" className="tl-points">
+                      {c.points.map((p) => <li key={p}><Text variant="subheadline">{p}</Text></li>)}
+                    </VStack>
+                  </Grid>
                 )}
-                {many && <button type="button" className="tl-more" aria-expanded={isOpen} aria-controls={detailId} onClick={() => toggle(i)}>{isOpen ? u.less : u.more}</button>}
-                {e.tags && <ul className="tl-tags">{e.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
-              </article>
-            </li>
+                {many && (
+                  <button type="button" className="tl-more" aria-expanded={isOpen} aria-controls={detailId} onClick={() => toggle(i)}>
+                    <Text as="span" variant="subheadline" weight="semibold">{isOpen ? u.less : u.more}</Text>
+                  </button>
+                )}
+                {e.tags && <Chips items={e.tags} label="Tags" />}
+              </VStack>
+            </HStack>
           )
         })}
-      </ol>
-    </div>
+      </VStack>
+    </VStack>
   )
 }
